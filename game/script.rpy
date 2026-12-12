@@ -381,20 +381,47 @@ label Part_2:
     miku "Middle of the screen."
 
 
+    show screen Part_2_Info2(info="{color=#53ff53}(0.25, 0.5){/color}") # Green
+    show screen Part_2_Info3(info="{color=#ff5353}(0.5, 0.5){/color}") # Red
 
-
-
-    show blue_square:
-        easein 1.0 pos (0.1, 0.5) anchor (0.0, 0.5)
     show green_square:
-        easein 1.0 pos (0.092, 0.5) anchor (0.0, 0.5)
+        easein 1.0 pos (0.3, 0.5) anchor (0.5, 0.5) #pos (0.25, 0.5)
+    show blue_square:
+        easein 1.0 pos (0.3, 0.5) anchor (0.5, 0.5) #pos (0.25, 0.5)
     show red_square:
-        easein 1.0 pos (0.094, 0.5) anchor (0.0, 0.5)
+        easein 1.0 pos (0.3, 0.5) anchor (0.5, 0.5) #pos (0.25, 0.5)  
 
-    miku "Move"
+    miku "1/4 in the middle of the screen"
+
+    miku "You may be thinking... {p}\"pffft, I can do that with `align` too!\""
+
+    miku "But there is actually something very different between: \n`align (0.25, 0.5)` and `pos (0.25, 0.5) anchor (0.5, 0.5)`"
 
 
+    miku "{color=#ff5353}Anchor{/color} would take 0.5 of the image with `anchor (0.5, 0.5)` {p}{b}Align{/b} takes `align (0.25, 0.5)` {i}0.25{/i} for both {color=#53ff53}Position{/color} AND {color=#ff5353}Anchor{/color}." 
 
+    show screen Part_2_Info2(info="{color=#53ff53}(0.25, 0.5){/color}") # Green
+    show screen Part_2_Info3(info="{color=#ff5353}(0.25, 0.5){/color}") # Red
+
+    show green_square:
+        easein 1.0 pos (0.3, 0.5) anchor (0.5, 0.5)
+    show blue_square:
+        easein 1.0 pos (0.32, 0.5) anchor (0.5, 0.5)
+    show red_square:
+        easein 1.0 pos (0.3, 0.5) anchor (0.5, 0.5)
+
+    miku "{cps=9999}{color=#ff5353}Anchor{/color} would take 0.5 of the image with `anchor (0.5, 0.5)` \n{b}Align{/b} takes `align (0.25, 0.5)` {i}0.25{/i} for both {color=#53ff53}Position{/color} AND {color=#ff5353}Anchor{/color}{/cps} \nEnding up with this instead." 
+
+
+    miku "To prevent this, use {b}Align{/b} only for `0.0`, `0.5` or `1.0`. {p}Exact measurements like `0.25` or `0.45`? {p}Use {color=#53ff53}Position{/color} and {color=#ff5353}Anchor{/color} instead!"
+
+
+    hide screen Part_2_Info1
+    hide screen Part_2_Info2
+    hide screen Part_2_Info3
+    hide screen Part_2_Info4
+    hide screen Part_2_Info5 
+    with dissolve
     show miku:
         ease 1.0 center zoom 1.0
     show cyan_square:
@@ -402,7 +429,6 @@ label Part_2:
     show blue_square at animation_slideup_out
     show green_square at animation_slideup_out
     show red_square at animation_slideup_out
-    hide screen Part_2_Info with dissolve
 
     menu:
         miku "That was all!"
